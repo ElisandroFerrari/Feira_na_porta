@@ -1,4 +1,4 @@
-# Feira na Porta
+# Fast Feira
 
 Aplicação multipágina para a feira: apresentação e autenticação em `index.html`, gestão restrita do catálogo em `admin.html` e catálogo/carrinho do cliente em `client.html`. A proprietária também pode abrir o catálogo pela área administrativa para visualizar a loja. A interface usa HTML, Tailwind via CDN e JavaScript ES modules, com Supabase Auth, Database e Storage.
 

@@ -278,8 +278,8 @@ $('#search-input').addEventListener('input', renderProducts);
 $('#share-store-button').addEventListener('click', async () => {
   const shareUrl = new URL('/#signup-form', window.location.origin).href;
   const shareData = {
-    title: 'Feira na Porta',
-    text: 'Conheça a Feira na Porta: cadastre-se e escolha frutas, verduras e legumes fresquinhos.',
+    title: 'Fast Feira',
+    text: 'Conheça a Fast Feira: cadastre-se e escolha frutas, verduras e legumes fresquinhos.',
     url: shareUrl
   };
   const status = $('#share-message');
@@ -288,7 +288,7 @@ $('#share-store-button').addEventListener('click', async () => {
   if (navigator.share) {
     try {
       await navigator.share(shareData);
-      status.textContent = 'Obrigado por compartilhar a Feira na Porta!';
+      status.textContent = 'Obrigado por compartilhar a Fast Feira!';
       return;
     } catch (error) {
       if (error.name === 'AbortError') {
@@ -355,7 +355,7 @@ $('#checkout-form').addEventListener('submit', async (event) => {
       `• ${item.nome} — ${item.quantidade} × ${item.unidade} a ${formatMoney(item.preco)} = ${formatMoney(item.subtotal)}`
     );
     const message = [
-      'Olá! Quero fazer um pedido na Feira na Porta.',
+      'Olá! Quero fazer um pedido na Fast Feira.',
       `Pedido: ${data.id}`,
       '',
       ...lines,

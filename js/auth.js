@@ -85,15 +85,6 @@ whatsappNumber().then((number) => {
   document.querySelectorAll('[data-whatsapp-link]').forEach((link) => {
     link.href = `https://wa.me/${number}`;
   });
-  const localNumber = number.startsWith('55') ? number.slice(2) : number;
-  const displayNumber = localNumber.length === 11
-    ? `(${localNumber.slice(0, 2)}) ${localNumber.slice(2, 7)}-${localNumber.slice(7)}`
-    : localNumber.length === 10
-      ? `(${localNumber.slice(0, 2)}) ${localNumber.slice(2, 6)}-${localNumber.slice(6)}`
-      : number;
-  document.querySelectorAll('[data-whatsapp-number]').forEach((element) => {
-    element.textContent = number.startsWith('55') ? `+55 ${displayNumber}` : displayNumber;
-  });
 }).catch((error) => {
   console.error('Falha ao carregar contato da feira:', error);
 });

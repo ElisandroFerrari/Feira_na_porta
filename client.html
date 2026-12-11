@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173b2b">
-  <meta name="description" content="Escolha frutas, verduras e legumes fresquinhos no catálogo da Feira na Porta.">
-  <title>Catálogo — Feira na Porta</title>
+  <meta name="description" content="Escolha frutas, verduras e legumes fresquinhos no catálogo da Fast Feira.">
+  <title>Catálogo — Fast Feira</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script>try{if(localStorage.getItem('feira-na-porta-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(error){console.error('Não foi possível restaurar o tema:',error)}</script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,9 +27,9 @@
 <body class="min-h-screen bg-[#fbfaf6] text-[#21352a] antialiased">
   <header class="sticky top-0 z-30 border-b border-forest-900/5 bg-[#fbfaf6]/95 backdrop-blur">
     <div class="site-header-inner mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="index.html" class="flex items-center gap-2.5" aria-label="Feira na Porta">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Fast Feira">
         <span class="grid h-10 w-10 place-items-center rounded-2xl bg-forest-900 text-xl text-harvest-300">✳</span>
-        <span><span class="block font-display text-xl leading-none text-forest-900">Feira na Porta</span><span class="mt-1 block text-[10px] font-semibold uppercase tracking-[.18em] text-forest-600">Fresquinho, do nosso jeito</span></span>
+        <span><span class="block font-display text-xl leading-none text-forest-900">Fast Feira</span><span class="mt-1 block text-[10px] font-semibold uppercase tracking-[.18em] text-forest-600">Fresquinho, do nosso jeito</span></span>
       </a>
       <div class="site-header-actions flex items-center gap-2">
         <a href="#carrinho" class="rounded-full bg-forest-900 px-4 py-2 text-sm font-bold text-white hover:bg-forest-700">Carrinho <span id="cart-count" class="ml-1 rounded-full bg-harvest-300 px-2 py-0.5 text-xs text-forest-900">0</span></a>
@@ -97,7 +97,7 @@
             <textarea id="customer-note" name="note" rows="2" maxlength="300" class="mt-2 w-full resize-none rounded-xl border border-forest-900/10 px-3 py-2 text-sm font-normal outline-none focus:border-forest-500" placeholder="Ex.: entregar depois das 18h"></textarea>
           </label>
           <div class="pt-1">
-            <div class="flex items-center justify-between text-forest-900"><span class="font-semibold">Total estimado</span><strong id="cart-total" class="font-display text-2xl">R$ 0,00</strong></div>
+            <div class="flex items-center justify-between text-forest-900"><span class="font-semibold">Total estimado</span><strong id="cart-total" class="font-display text-2xl">R$00,00</strong></div>
             <p class="mt-1 text-xs leading-5 text-forest-900/50">O valor final e a disponibilidade serão confirmados pelo WhatsApp.</p>
             <p id="checkout-message" class="mt-3 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></p>
             <button id="checkout-button" type="submit" class="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-forest-900 px-5 font-bold text-white transition hover:bg-forest-700 disabled:cursor-not-allowed disabled:opacity-40"><span id="checkout-button-label">Finalizar pedido</span><span aria-hidden="true">↗</span></button>
@@ -106,7 +106,7 @@
       </aside>
     </section>
   </main>
-  <footer class="bg-forest-900 px-5 py-7 text-center text-sm text-white/60">Feira na Porta · Fresquinho, do nosso jeito até você.</footer>
+  <footer class="bg-forest-900 px-5 py-7 text-center text-sm text-white/60">Fast Feira · Fresquinho, do nosso jeito até você.</footer>
   <dialog id="product-image-modal" class="product-modal" aria-labelledby="product-modal-title" aria-describedby="product-modal-description">
     <div class="product-modal-layout">
       <img data-product-modal-image class="product-modal-image" alt="">

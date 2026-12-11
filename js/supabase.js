@@ -27,7 +27,8 @@ export async function profileFor(userId) {
 }
 
 export function formatMoney(value) {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value) || 0);
+  const [integer, cents = '00'] = (Number(value) || 0).toFixed(2).split('.');
+  return `R$${integer.padStart(2, '0')},${cents}`;
 }
 
 export function safeImageUrl(value) {
