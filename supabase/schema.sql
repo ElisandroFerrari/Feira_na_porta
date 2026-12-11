@@ -80,10 +80,16 @@ create table if not exists public.precos_produto (
   id uuid primary key default gen_random_uuid(),
   produto_id bigint not null references public.produtos(id) on delete cascade,
   unidade text not null check (char_length(trim(unidade)) between 1 and 40),
-  preco numeric(10, 2) not null check (preco > 0),
+  preco numeric(10, 2) not null check (preco >= 0),
   ordem integer not null default 0 check (ordem >= 0),
   created_at timestamptz not null default now()
 );
+
+alter table public.precos_produto
+  drop constraint if exists precos_produto_preco_check,
+  drop constraint if exists precos_produto_preco_nonnegative_check;
+alter table public.precos_produto
+  add constraint precos_produto_preco_nonnegative_check check (preco >= 0);
 
 create unique index if not exists precos_produto_unidade_unica
   on public.precos_produto (produto_id, lower(trim(unidade)));
@@ -117,7 +123,7 @@ begin
       where p.unidade is not null
         and char_length(trim(p.unidade)) between 1 and 40
         and p.preco is not null
-        and p.preco > 0
+        and p.preco >= 0
         and not exists (
           select 1
           from public.precos_produto pp
@@ -132,6 +138,10 @@ begin
   end if;
 end;
 $$;
+
+update public.precos_produto
+set preco = 0
+where preco <> 0;
 
 alter table public.produtos enable row level security;
 alter table public.precos_produto enable row level security;
@@ -210,10 +220,16 @@ create table if not exists public.orders (
   city text not null,
   note text not null default '',
   items jsonb not null check (jsonb_typeof(items) = 'array'),
-  total numeric(10, 2) not null check (total > 0),
+  total numeric(10, 2) not null check (total >= 0),
   status text not null default 'pending',
   created_at timestamptz not null default now()
 );
+
+alter table public.orders
+  drop constraint if exists orders_total_check,
+  drop constraint if exists orders_total_nonnegative_check;
+alter table public.orders
+  add constraint orders_total_nonnegative_check check (total >= 0);
 
 alter table public.orders
   drop constraint if exists orders_status_check;
@@ -432,9 +448,9 @@ begin
     where price.unidade is null
       or char_length(trim(price.unidade)) not between 1 and 40
       or price.preco is null
-      or price.preco <= 0
+      or price.preco < 0
   ) then
-    raise exception 'Cada opção precisa ter uma unidade válida e um preço maior que zero.';
+    raise exception 'Cada opção precisa ter uma unidade válida e um preço igual ou maior que zero.';
   end if;
 
   if exists (

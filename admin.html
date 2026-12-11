@@ -69,7 +69,7 @@
           </label>
           <fieldset class="rounded-2xl border border-forest-900/10 p-3 sm:p-4">
             <legend class="px-1 text-sm font-semibold text-forest-900">Opções de preço</legend>
-            <p class="mb-3 text-xs leading-5 text-forest-900/55">Adicione cada embalagem ou unidade com seu próprio preço.</p>
+            <p class="mb-3 text-xs leading-5 text-forest-900/55">Adicione cada embalagem ou unidade com seu próprio preço. O valor pode ser R$ 0,00.</p>
             <div id="prices-container" class="space-y-3"></div>
             <button id="add-price-button" type="button" class="mt-3 rounded-full border border-forest-900/15 px-4 py-2 text-sm font-semibold hover:bg-forest-50">+ Adicionar preço</button>
           </fieldset>
@@ -132,7 +132,8 @@
             <input name="full_name" type="text" autocomplete="name" maxlength="100" required class="mt-2 h-11 w-full rounded-xl border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-500">
           </label>
           <label class="block text-sm font-semibold text-forest-900 sm:col-span-2">Telefone / WhatsApp da feira
-            <input name="phone" type="tel" autocomplete="tel" maxlength="20" required class="mt-2 h-11 w-full rounded-xl border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-500" placeholder="+55 (00) 00000-0000">
+            <input name="phone" type="tel" autocomplete="off" inputmode="tel" maxlength="20" class="mt-2 h-11 w-full rounded-xl border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-500" placeholder="Digite para alterar o número">
+            <span class="mt-1 block text-xs font-normal text-forest-900/50">O número atual fica oculto. Deixe em branco para mantê-lo.</span>
           </label>
           <label class="block text-sm font-semibold text-forest-900 sm:col-span-2">Rua
             <input name="street" type="text" autocomplete="street-address" maxlength="120" required class="mt-2 h-11 w-full rounded-xl border border-forest-900/10 px-3 font-normal outline-none focus:border-forest-500">

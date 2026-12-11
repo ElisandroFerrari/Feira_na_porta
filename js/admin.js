@@ -4,6 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const form = $('#product-form');
 let busy = false;
 let ownerUser;
+let ownerPhone = '';
 let adminProfileLoaded = false;
 const ORDER_STATUS_LABELS = {
   pending: 'Pendente',
@@ -59,10 +60,10 @@ function addPriceRow(price = {}) {
   const amount = document.createElement('input');
   amount.dataset.priceAmount = '';
   amount.type = 'number';
-  amount.min = '0.01';
+  amount.min = '0';
   amount.step = '0.01';
   amount.required = true;
-  amount.value = price.preco ?? '';
+  amount.value = price.preco ?? '0.00';
   amount.placeholder = '0,00';
   amount.className = 'mt-1 h-10 w-full rounded-lg border border-forest-900/10 bg-white px-2 text-sm font-normal outline-none focus:border-forest-500';
   amountLabel.append(amount);
@@ -402,9 +403,11 @@ async function loadAdminProfile() {
       .single();
     if (profileError) throw profileError;
     const profileForm = $('#admin-profile-form');
-    for (const field of ['full_name', 'phone', 'street', 'house_number', 'neighborhood', 'city']) {
+    ownerPhone = profile.phone || '';
+    for (const field of ['full_name', 'street', 'house_number', 'neighborhood', 'city']) {
       profileForm.elements[field].value = profile[field] || '';
     }
+    profileForm.elements.phone.value = '';
     $('#admin-current-email').textContent = `E-mail atual: ${ownerUser.email}`;
     const securityForm = $('#admin-security-form');
     securityForm.elements.email.value = ownerUser.email || '';
@@ -425,12 +428,15 @@ $('#admin-profile-form').addEventListener('submit', async (event) => {
       ['full_name', 'phone', 'street', 'house_number', 'neighborhood', 'city']
         .map((field) => [field, profileForm.elements[field].value.trim()])
     );
-    const phoneDigits = values.phone.replace(/\D/g, '');
+    const phone = values.phone || ownerPhone;
+    const phoneDigits = phone.replace(/\D/g, '');
     if (phoneDigits.length < 10 || phoneDigits.length > 13) {
       throw new Error('Informe o telefone com DDD e, se necessário, o código do país.');
     }
-    const { error } = await supabase.from('profiles').update(values).eq('user_id', ownerUser.id);
+    const { error } = await supabase.from('profiles').update({ ...values, phone }).eq('user_id', ownerUser.id);
     if (error) throw error;
+    ownerPhone = phone;
+    profileForm.elements.phone.value = '';
     adminProfileLoaded = false;
     showProfileMessage($('#admin-profile-message'), 'Perfil salvo. O novo telefone será usado nos próximos acessos ao site e nos próximos pedidos.');
   } catch (error) {
@@ -538,8 +544,8 @@ form.addEventListener('submit', async (event) => {
       return { unidade, preco: Number(row.querySelector('[data-price-amount]').value) };
     });
     if (!prices.length) throw new Error('Adicione pelo menos uma opção de preço.');
-    if (prices.some((price) => !price.unidade || price.unidade.length > 40 || !Number.isFinite(price.preco) || price.preco <= 0)) {
-      throw new Error('Informe uma unidade e um preço maior que zero para cada opção.');
+    if (prices.some((price) => !price.unidade || price.unidade.length > 40 || !Number.isFinite(price.preco) || price.preco < 0)) {
+      throw new Error('Informe uma unidade e um preço igual ou maior que zero para cada opção.');
     }
     const normalizedUnits = prices.map((price) => price.unidade.trim().toLocaleLowerCase('pt-BR'));
     if (new Set(normalizedUnits).size !== normalizedUnits.length) {
