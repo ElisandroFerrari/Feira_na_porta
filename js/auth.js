@@ -1,4 +1,4 @@
-import { profileFor, supabase, whatsappNumber } from './supabase.js';
+import { profileFor, supabase } from './supabase.js';
 
 const $ = (selector) => document.querySelector(selector);
 const notice = $('#auth-message');
@@ -80,11 +80,3 @@ async function redirectExistingSession() {
 
 $('#current-year').textContent = String(new Date().getFullYear());
 redirectExistingSession();
-
-whatsappNumber().then((number) => {
-  document.querySelectorAll('[data-whatsapp-link]').forEach((link) => {
-    link.href = `https://wa.me/${number}`;
-  });
-}).catch((error) => {
-  console.error('Falha ao carregar contato da feira:', error);
-});

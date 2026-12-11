@@ -16,9 +16,9 @@ alter table public.profiles
   add column if not exists city text not null default '';
 
 update public.profiles
-set phone = '51 9785-0439'
+set phone = ''
 where role = 'admin'
-  and regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g') = '51998807209';
+  and phone <> '';
 
 alter table public.profiles enable row level security;
 drop policy if exists "Users can read their own profile" on public.profiles;
@@ -192,21 +192,7 @@ create trigger prevent_profile_role_escalation
   before update of role on public.profiles
   for each row execute function public.prevent_profile_role_escalation();
 
-create or replace function public.public_contact_phone()
-returns text
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select nullif(trim(p.phone), '')
-  from public.profiles p
-  where p.role = 'admin'
-  order by p.created_at
-  limit 1;
-$$;
-revoke all on function public.public_contact_phone() from public;
-grant execute on function public.public_contact_phone() to anon, authenticated;
+drop function if exists public.public_contact_phone();
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),

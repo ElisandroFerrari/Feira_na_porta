@@ -4,7 +4,6 @@ const $ = (selector) => document.querySelector(selector);
 const form = $('#product-form');
 let busy = false;
 let ownerUser;
-let ownerPhone = '';
 let adminProfileLoaded = false;
 const ORDER_STATUS_LABELS = {
   pending: 'Pendente',
@@ -398,16 +397,14 @@ async function loadAdminProfile() {
     if (!data.user) throw new Error('Sua sessão expirou. Entre novamente.');
     ownerUser = data.user;
     const { data: profile, error: profileError } = await supabase.from('profiles')
-      .select('full_name,phone,street,house_number,neighborhood,city')
+      .select('full_name,street,house_number,neighborhood,city')
       .eq('user_id', ownerUser.id)
       .single();
     if (profileError) throw profileError;
     const profileForm = $('#admin-profile-form');
-    ownerPhone = profile.phone || '';
     for (const field of ['full_name', 'street', 'house_number', 'neighborhood', 'city']) {
       profileForm.elements[field].value = profile[field] || '';
     }
-    profileForm.elements.phone.value = '';
     $('#admin-current-email').textContent = `E-mail atual: ${ownerUser.email}`;
     const securityForm = $('#admin-security-form');
     securityForm.elements.email.value = ownerUser.email || '';
@@ -425,20 +422,13 @@ $('#admin-profile-form').addEventListener('submit', async (event) => {
   setProfileFormBusy(profileForm, true);
   try {
     const values = Object.fromEntries(
-      ['full_name', 'phone', 'street', 'house_number', 'neighborhood', 'city']
+      ['full_name', 'street', 'house_number', 'neighborhood', 'city']
         .map((field) => [field, profileForm.elements[field].value.trim()])
     );
-    const phone = values.phone || ownerPhone;
-    const phoneDigits = phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
-      throw new Error('Informe o telefone com DDD e, se necessário, o código do país.');
-    }
-    const { error } = await supabase.from('profiles').update({ ...values, phone }).eq('user_id', ownerUser.id);
+    const { error } = await supabase.from('profiles').update(values).eq('user_id', ownerUser.id);
     if (error) throw error;
-    ownerPhone = phone;
-    profileForm.elements.phone.value = '';
     adminProfileLoaded = false;
-    showProfileMessage($('#admin-profile-message'), 'Perfil salvo. O novo telefone será usado nos próximos acessos ao site e nos próximos pedidos.');
+    showProfileMessage($('#admin-profile-message'), 'Perfil salvo.');
   } catch (error) {
     console.error('Falha ao salvar perfil da proprietária:', error);
     showProfileMessage($('#admin-profile-message'), `Não foi possível salvar o perfil: ${error.message || 'erro inesperado'}`, true);
